@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>记忆拳击机</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="topbar" aria-label="训练状态">
+        <div>
+          <p class="eyebrow">Memory Boxer</p>
+          <h1>记忆拳击机</h1>
+        </div>
+        <button class="icon-button" id="soundButton" type="button" aria-label="切换声音">♪</button>
+      </section>
+
+      <section class="score-strip" aria-label="本轮数据">
+        <article>
+          <span>分数</span>
+          <strong id="score">0</strong>
+        </article>
+        <article>
+          <span>连击</span>
+          <strong id="combo">0</strong>
+        </article>
+        <article>
+          <span>回合</span>
+          <strong id="round">1</strong>
+        </article>
+      </section>
+
+      <section class="arena" aria-label="击打圆盘">
+        <div class="ring-meter" aria-hidden="true">
+          <div class="ring-fill" id="ringFill"></div>
+        </div>
+        <div class="disc" id="disc">
+          <div class="scanline" aria-hidden="true"></div>
+          <button class="pad pad-0" type="button" data-pad="0" aria-label="左上方格"></button>
+          <button class="pad pad-1" type="button" data-pad="1" aria-label="上方方格"></button>
+          <button class="pad pad-2" type="button" data-pad="2" aria-label="右上方格"></button>
+          <button class="pad pad-3" type="button" data-pad="3" aria-label="左方方格"></button>
+          <button class="pad pad-4" type="button" data-pad="4" aria-label="中央方格"></button>
+          <button class="pad pad-5" type="button" data-pad="5" aria-label="右方方格"></button>
+          <button class="pad pad-6" type="button" data-pad="6" aria-label="左下方格"></button>
+          <button class="pad pad-7" type="button" data-pad="7" aria-label="下方方格"></button>
+          <button class="pad pad-8" type="button" data-pad="8" aria-label="右下方格"></button>
+        </div>
+        <div class="disc-core" aria-hidden="true">
+          <span id="phaseText">待机</span>
+        </div>
+        <div class="hit-feedback" id="hitFeedback" aria-live="polite"></div>
+      </section>
+
+      <section class="control-deck">
+        <div class="difficulty" role="tablist" aria-label="难度">
+          <button class="chip active" type="button" data-difficulty="rookie">热身</button>
+          <button class="chip" type="button" data-difficulty="contender">进阶</button>
+          <button class="chip" type="button" data-difficulty="champion">冠军</button>
+        </div>
+
+        <button class="primary-action" id="startButton" type="button">
+          <span id="startLabel">开始训练</span>
+          <small id="modeLabel">热身 · 慢节奏记忆</small>
+        </button>
+
+        <div class="prompt-lane" aria-label="当前提示序列">
+          <span id="sequenceDots"></span>
+        </div>
+      </section>
+
+      <section class="progress-panel" aria-label="长期进度">
+        <div>
+          <span class="label">拳馆段位</span>
+          <strong id="rankName">新手拳手</strong>
+        </div>
+        <div class="xp-track" aria-hidden="true">
+          <span id="xpFill"></span>
+        </div>
+        <div class="mini-stats">
+          <span id="bestScore">最佳 0</span>
+          <span id="totalXp">XP 0</span>
+          <span id="streak">连续 0 天</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
